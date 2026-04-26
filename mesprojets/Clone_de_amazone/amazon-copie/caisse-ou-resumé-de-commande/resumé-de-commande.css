@@ -1,0 +1,143 @@
+header{
+  position: fixed;
+  display: flex;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  flex-direction: row;
+  height: 60px;
+  border: none;
+  justify-content: space-between;
+  background-color: white;
+  
+}
+.titre-caisse{
+  font-size: 30px;
+  font-weight: 600;
+flex:1;
+text-align: center;
+margin: 10px 50px 0px 0px;
+}
+.logo-amazon{
+  width: 130px;
+  margin: 12px 0px 8px 40px;
+  
+}
+.nombre-article{
+  color: rgb(39, 143, 140);
+}
+body{
+  padding: 80px 20px 20px 30px;
+  display: flex;
+  flex-direction: row;
+}
+.data1{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.data-left{
+  
+}
+.data-right{
+  text-align: right;
+  border-bottom: 2px solid rgb(236, 236, 236) ;
+  padding-bottom: 5px ;
+}
+.data-right2{
+  border: none;
+}
+.data2{
+  border-bottom: 2px solid rgb(236, 236, 236) ;
+  margin-top: 5px;
+}
+.line{
+  padding: 2px 0px;
+}
+.data3{
+  margin: 20px 0px;
+  font-weight: bold;
+  color: rgb(96, 10, 11);
+}
+.boutton-confirm-commande{
+  height: 50px;
+  background-color: rgb(255,216,20) ;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.la-caisse{
+  display: flex;
+  flex-direction: column;
+  margin-left: 20px;
+  border: 3px solid rgb(236, 236, 236);
+  padding: 8px;
+  height: 240px;
+}
+.contient{
+  display: flex;
+  flex-direction: row;
+}
+.image-produit{
+  font-size: 100px;
+}
+.colonne-gauche{
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+.donne-produit{
+  flex: 1;
+}
+.produit-commande{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  
+}
+.table-produit{
+  margin: 0px 0px 10px 0px;
+  border: 3px solid rgb(236, 236, 236);
+padding: 20px;
+}
+.vrai-date-de-livraison{
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: green;
+}
+label{
+  display: inline-block;
+  vertical-align: middle;
+}
+.choix-option-livraison{
+  margin: 10px 0px;
+}
+.modifier-quantite,.sauvegarde-quantite,.soustraire-produit{
+  color:  rgb(39, 143, 140);
+  cursor: pointer;
+}
+.modifier-quantite:hover,.sauvegarde-quantite:hover,.soustraire-produit:hover{
+  color: orange;
+}
+.input-quantite-modifier{
+  width: 30px;
+}
+.invisible{
+  display: none;
+}
+.titre-caisse2 ,.option-de-livraison-texte{
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.colonne-droite{
+  margin-left: 4px;
+}
+.input-quantite{
+  width: 30px;
+}
+.quantite-du-produit{
+  color: black;
+}

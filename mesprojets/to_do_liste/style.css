@@ -1,0 +1,95 @@
+body {
+    font-size: 20px;
+    padding: 30px 10px 30px 300px;
+}
+.la-forme{
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    width: 250px;
+    background-color: darkmagenta;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    color: white;
+}
+.input-heure{
+    width: 70px;
+    border: none;
+}
+.input-tache{
+    border: none;
+}
+.input-date-de-tache,.input-tache,.input-heure{
+    border-radius: 4px;
+    height: 36px;
+    font-size: 24px;
+}
+.boutton-ajouter{
+    position: absolute;
+    bottom: 20px;
+    width: 235px;
+    border: 2px solid steelblue;
+background-color: steelblue;
+color: white;
+ height: 40px;
+ font-size: 20px;
+ border-radius: 20px;
+ cursor: pointer;
+ transition: border 0.15s, background-color 0.15s,color 0.15s ;
+}
+.boutton-ajouter:hover{
+     border: 2px solid steelblue;
+ background-color: white;
+ color: steelblue;
+}
+.une-tache{
+    display: flex;
+    flex-direction: row;
+    border-top: 1px solid #eee;
+    padding: 10px 0px;
+}
+.part1{
+    width: 150px;
+}
+.part2{
+    flex: 1;
+}
+.part5, .part4,.part3{
+    margin-left: 10px;
+}
+.part3{
+    width: 130px;
+}
+.part4 {
+    width: 70px;
+}
+.part5 {
+    width: 30px;
+}
+.titres{
+    display: flex;
+flex-direction: row;
+margin-bottom: 8px;
+}
+.titres{
+    color: steelblue;
+    font-size: 15px;
+}
+.effacer{
+    border: 2px solid darkmagenta;
+    width: 100px;
+    height: 30px;
+    font-size: 20px;
+    background-color: darkmagenta;
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: border 0.15s, background-color 0.15s,color 0.15s ;
+}
+.effacer:hover{
+    border: 2px solid darkmagenta;
+    background-color: white;
+color: darkmagenta;
+}

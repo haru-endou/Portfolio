@@ -1,0 +1,39 @@
+*{
+  font-family: arial;
+}
+.choix{
+  border: 3px solid dodgerblue;
+  border-radius: 12px;
+  margin: 12px;
+  cursor: pointer;
+  padding: 12px;
+  width: 50%;
+}
+.ctn-choix{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.ctn-titre{
+  text-align: center;
+  padding: 12px;
+}
+.img-choix{
+  font-size: 50px;
+}
+.titre-choix{
+  font-size: 24px;
+  color: dodgerblue;
+  display: inline;
+}
+.ctn-titre-choix{
+  margin: 12px;
+}
+.desc-choix{
+  text-align: right;
+}
+.titre{
+  color: dodgerblue;
+  font-size: 36px;
+}

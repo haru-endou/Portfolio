@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="Arial">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>to-do-liste</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+   <div class="la-forme" >
+   <h1>TO-DO LISTE</h1>
+   <label for="input1">Entrez la tâche:</label>
+   <input class="input-tache js-input-tache" name="input1" required>
+   <label for="input2">Date :</label>
+   <input class="input-date-de-tache js-input-date-de-tache" name="input2" type="date" required>
+   <label for="input3">Heure :</label>
+   <input class="input-heure js-input-heure" name="input3" type="time" required>
+   <button class="boutton-ajouter" onclick="ajouter_tache();">Ajouter</button>
+   </div>
+<body>
+ <div class="contient-tout">
+   <div class="titres">
+   <div class="part1"></div>
+   <div class="part2">Tâches</div>
+   <div class="part3">Date</div>
+   <div class="part4">Heure</div>
+   <div class="part5"></div>
+   </div>
+ </div>
+  <script src="main.js"></script>
+</body>
+</html>

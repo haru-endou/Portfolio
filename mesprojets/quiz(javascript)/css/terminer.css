@@ -1,0 +1,33 @@
+*{
+     font-family: arial;
+}
+body{
+    margin: 0;
+    padding: 0;
+}
+#ctn{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.appreciation{
+    font-size: 50px;
+    color: dodgerblue;
+    font-weight: bold;
+}
+.score{
+    font-size: 26px ;
+}
+.ctn-lien{
+    padding: 8%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.ctn-lien a{
+    font-size: 24px;
+    color: dodgerblue;
+    text-decoration: none;
+}

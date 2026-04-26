@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+<style>
+*{font-size: 18px; margin-bottom: 4px}
+  .entete{
+  position: fixed;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  height: 60px;
+  background-color: rgb(0,0,35);
+  z-index: 10000;
+}
+
+.amazonlogo{
+  width: 120px;
+  cursor: pointer;
+  margin-left: 20px;
+  transition: border 0.15s;
+  border: 3px solid rgb(0,0,35);
+}
+.amazonlogo:hover {
+  border: 3px solid white;
+}
+.barrederecherche{
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: none;
+  height: 40px;
+  margin-left: 30px;
+}
+.recherche-br{
+  flex: 1;
+  height: 40px;
+  border: none;
+  padding: 0px 0px 0px 10px;
+  border-bottom-left-radius: 4px;
+  border-top-left-radius: 4px;
+}
+.boutton-recherche{
+  width: 50px;
+  height: 40px;
+  padding : 0;
+  border: none;
+  border-bottom-right-radius: 4px;
+  border-top-right-radius: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.retour{
+  color: white;
+  
+}
+.loupe{
+  font-size: 30px;
+}
+.commande{
+  color: white;
+  font-weight: bold;
+}
+.retouretordre{
+  margin: 0px 10px;
+  padding: 0px 4px 0px 4px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 3px solid rgb(0,0,35);
+  transition: border 0.15s;
+}
+.retour{display: block;}
+.retouretordre:hover , .iconedepanier:hover {
+  border: 3px solid white;
+}
+.quantitedanspanier {
+  position: absolute;
+  color: orange;
+  top: 0px;
+  font-size: 20px;
+  left: 8px;
+}
+.iconedepanier{
+  font-size: 30px;
+  margin: 0px 20px;
+  cursor: pointer;
+  border: 3px solid rgb(0,0,35);
+  transition: border 0.15s;
+  position: relative;
+  padding: 10px 5px 0px 5px;
+  text-decoration: none;
+}
+body{
+  padding: 70px 50px 0px 50px;
+}
+.contientCommande {
+  border: 2px solid rgb(236, 236, 236);
+  border-radius: 12px;
+}
+.enteteDeCommande{
+  display: flex;
+  flex-direction: row;
+  background-color: rgb(246,246,246);
+  border-bottom: 2px solid  rgb(236,236,236);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.dateCommande,.prixTotal,.idCommande,.contientPhotoProduit,.contientInfoProduit,.contientLienTraquerLaProgession{
+  padding: 26px;
+}
+
+.half-bold{
+  font-weight: 600;
+  display: block;
+}
+strong{
+  display: block;
+}
+.dateCommande,.contientPhotoProduit{
+  width: 150px;
+}
+.prixTotal,.idCommande,.contientInfoProduit,.contientLienTraquerLaProgession{
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.contientProduits{
+  display: flex;
+  flex-direction: row;
+}
+.contientPhotoProduit{
+  font-size: 100px;
+  text-align: center;
+}
+.bouttonRacheter{
+  background-color: rgb(255,216,20);
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  
+}
+.lienTraquerProgression{
+  border: 2px solid rgb(236,236,236);
+  text-align: center;
+  padding: 6px 30px;
+  border-radius: 10px;
+  box-shadow: 0px 1px 6px rgba(0,0,0,0.08);
+  color: black;
+  text-decoration: none;
+}
+.contientLienTraquerLaProgession{
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: left;
+}
+.contientInfoProduit{
+  display: flex;
+flex-direction: column;
+align-items: start;
+}
+</style>
+<div class="entete">
+   <img src="./photos/logoamazon.png" class="amazonlogo">
+    <div class="barrederecherche">
+      <input type="text" placeholder="Recherche" class="recherche-br">
+      <button class="boutton-recherche">
+       <span class="loupe"> 🔍</span>
+      </button>
+    </div>
+    <div class="retouretordre">
+      <span class="retour">Retour</span>
+      <span class="commande">&Commande</span>
+    </div>
+    <a href="caisse-ou-resumé-de-commande/resumé-de-commande.html" class="iconedepanier"> <div class="quantitedanspanier js-quantitepanier">0</div>🛒 </a>
+    </div>
+<body>
+  <h1>Vos commandes</h1>
+  <div class="contientCommande">
+    <div class="enteteDeCommande">
+      <div class="dateCommande"><strong class="half-bold">Commande du :</strong><span class="dateDeLaCommande"></span></div>
+      <div class="prixTotal"><strong class="half-bold">Total :</strong><span class="TotalDeLaCommande"></span></div>
+      <div class="idCommande"><strong class="half-bold">ID de la commande:</strong><span class="IdDeLaCommande"></span></div>
+    </div>
+    <div class="contientProduitsCommandés js-contientProduitsCommandés">
+    </div>
+  </div>
+</body>
+<script type='module'>
+  import {listeProduit} from './liste-produit.js';
+  const commande= JSON.parse(localStorage.getItem("commande"));
+  document.querySelector(".dateDeLaCommande").innerText = commande.date;
+  document.querySelector(".TotalDeLaCommande").innerText = commande.coûtTotal;
+  let quantiteTotal=0;
+  commande.produits.forEach((produi)=>{
+    quantiteTotal += produi.quantite;
+    let photoProduit;
+    let nomProduit;
+    listeProduit.forEach((prod)=>{
+      if(prod.id=== produi.idprod){
+        photoProduit=prod.image;
+        nomProduit=prod.nom;
+      }
+    });
+    const info= `<div class="contientProduits contientProduits-js">
+    <div class="contientPhotoProduit">${photoProduit}</div>
+    <div class="contientInfoProduit"><strong>${nomProduit}</strong>
+    <div><span>Sera livré le : </span><span>${produi.dateDeLivraison}</span></div>
+    <div><span>Quantité : </span><span>${produi.quantite}</span></div>
+    <button class="bouttonRacheter">🛍️ Racheter</button>
+    </div>
+    <div class="contientLienTraquerLaProgession"><a class="lienTraquerProgression" href="./track-progression.html?idprod=${produi.idprod}">Suivre la progression</a></div>
+    </div>`;
+    document.querySelector(".js-contientProduitsCommandés").innerHTML+=info;
+  });
+   document.querySelector(".js-quantitepanier").innerText=quantiteTotal;
+</script>
+</html>

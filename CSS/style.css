@@ -1,0 +1,423 @@
+body {
+   font-family: Arial;
+    margin: 0;
+    font-size: 13px;
+    color: white;
+}
+a{
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+header {
+    width: 100%;
+    position: fixed;
+    z-index: 100;
+    text-align: center;
+    margin-top: 10px;
+    animation: slideup 1s ease;
+}
+@keyframes slideup{
+    0%{
+        transform: translateY(-200%) scale(0.4);
+    }100%{
+        transform: translateY(0) scale(1);
+    }
+    
+}
+header nav a{
+    color: white;
+    font-size: small;
+    margin: 0 20px;
+    background-color: transparent;
+    border-radius: 4px;
+    transition: .2s;
+    padding: 6px;
+}
+header nav a:hover{
+    text-decoration: underline;
+}
+.tab{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    
+}
+.tab .container{
+  /* width: 1140px;*/
+    min-width: 100%;
+    height: 100%;
+    padding-top: 50px;
+    box-sizing: border-box;
+    margin: 1vh auto;
+    position: relative;
+}
+#intro{
+    background-color: var(--couleur2);
+}
+#intro .photo{
+    text-align: right;
+    height: 100%;
+    animation: slideright 1s ease;
+}
+#intro .photo img{
+    height: 100%;
+  /*transform: translateX(10%);*/
+    /*filter: saturate();*/
+}
+@keyframes slideright{
+    from{
+        transform: translate(100%);
+    } to {
+        transform: translate(0);
+    }
+}
+#intro .contenu{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 5%;
+    width: 800px;
+    max-width: 80%;
+    animation: slidedown 1s ease;
+}
+@keyframes slidedown{
+    0%{
+        transform: translateY(100%) scale(0.6);
+        opacity: 0.6;
+    } 100%{
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+    }
+}
+#intro .contenu .nom, #intro .contenu .travail{
+    font-size: 3em;
+    font-weight: bold;
+}
+.text-gradient{
+    background-image: linear-gradient(
+        to right, #E4454A, #CA3EA7
+    );
+    display: inline-block;
+    -webkit-text-fill-color: transparent;
+    background-clip: initial;
+    -webkit-background-clip: text;
+}
+#intro .contenu .description{
+    margin-top: 0.6em;
+    width: 70%;
+    line-height: 1.6em;
+}
+#intro .contenu a{
+    margin: 1.2em;
+}
+#experience{
+    /*background-image: var(--couleur3)*/
+    background-color: rgba(85, 53, 5, 1);
+    background-size: cover;
+}
+#experience .list{
+   height: 100%;
+    width: 100%;
+    display: flex;
+    padding: 0 10%;
+    box-sizing: border-box;
+    gap: 2%;
+    position: relative;
+    z-index: 1;
+}
+#experience .list .item{
+    width: 300px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-rows: 1fr 50px 1fr;
+    /*gap: 2%;*/
+}
+
+#experience .list .item img{
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border-radius: 50%;
+}
+#experience .list .item .temps{
+    font-size: large;
+    display: flex;
+    align-items: end;
+}
+#experience .list .item .contenu .travail{
+    font-size: large;
+}
+#experience .list .item .contenu .Etablissement{
+    color: coral;
+}
+#experience .list .item .contenu .Description{
+    font-size: 0.8em;
+    opacity: 1;
+    border-radius: 20px;
+padding: 10px;
+}
+#experience .list::before {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    content: '';
+    z-index: -10;
+}
+#experience .container{
+    margin: 0;
+    overflow: auto;
+}
+#competences{
+    background-image: var(--couleur4);
+    background-size: cover;
+}
+#competences .list{
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    padding: 3% 6%;
+    box-sizing: border-box;
+    transform-style: preserve-3d;
+transform: perspective(700px);
+}
+#competences .list .item{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: .5s;
+    padding: 10px;
+    cursor: pointer;
+    line-height: 1.5em;
+}
+#competences .list .item:hover{
+    transform: translateZ(60px);
+}
+#competences .list .item:hover + *{
+  transform: translateZ(45px) rotateY(40deg);
+}
+#competences .list .item:has(+ *:hover){
+  transform: translateZ(45px) rotateY(-40deg);
+}
+#competences .list .item:nth-child(odd){
+   background-color: var(--pseudoCouleur);
+}
+#competences .list .item img{
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+    transition: 0.15s;
+}
+#competences .list .item .nom{
+    font-size: 1.3em;
+    margin: 6px;
+    font-weight: bold;
+}
+#competences .list .item .description{
+    font-size: small;
+    opacity: 0.8;
+}
+#competences .container{
+    margin: 0;
+    overflow: auto;
+}
+#projets{
+    background-color: var(--couleur5);
+    color: rgba(85, 53, 5, 1);
+}
+#projets .list{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3%;
+    padding: 5%;
+}
+#projets .list .item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+#projets .list .item{
+    border-radius: 30px;
+    background-color: floralwhite;
+    border: 4px solid var(--couleur5);
+    overflow: hidden;
+    position: relative;
+    transition: 0.2s;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    height: max-content;
+    color: rgba(85, 53, 5, 1);
+}
+#projets .list .item:hover{
+    border: 4px solid rgba(85, 53, 5, 1);
+    transform: translateY(-10px);
+}
+#projets .list .item .ctnImg {
+    position: relative;
+}
+#projets .list .item .ctnInfo {
+    border-left: 4px solid rgba(85, 53, 5, 1);
+}
+#projets .list .item .ctnImg .index{
+    font-weight: bold;
+    font-size: 1.5em;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: floralwhite;
+    padding: 10px;
+    font-style: italic;
+    border-top-right-radius: 20px;
+    border: 4px solid rgba(85, 53, 5, 1);
+    border-bottom: none;
+    border-left: none;
+}
+#projets .list .item .nom{
+    font-weight: bold;
+    font-size: large;
+    padding: 10px;
+}
+#projets .list .item .description{
+    padding: 0 10px 10px 10px;
+    font-size: small;
+}
+#projets .list .item .auteur{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-top: 3px solid white;
+    font-size: small;
+}
+#projets .list .item .auteur .travail{
+    font-weight: bold;
+}
+#projets .container{
+    overflow: auto;
+}
+::-webkit-scrollbar{
+    width: 0; 
+}
+#contact{
+    background-color: rgb(0, 0, 35);
+}
+#contact .merci{
+font-size: 5em;
+font-weight: bold;
+text-align: center;
+}
+#contact .container{
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    padding: 5%;
+}
+#contact .description{
+    width: 500px;
+    max-width: 80%;
+    text-align: center;
+    font-size: small;
+    margin: 1.5em;
+}
+#contact .list{
+    text-align: center;
+}
+#contact .list .item{
+    color: white;
+    display: inline-block;
+    margin: 10px 30px;
+    font-size: small;
+}
+#contact .list .item img{
+    width: 36px;
+    height: 36px;
+    vertical-align: middle;
+}
+#contact .list .item #git{
+    background-color: white;
+    border-radius: 19px;
+}
+
+@media screen and (max-width: 767px){
+    body{
+        font-size: 13px;
+    }
+    #intro .contenu{
+        padding: 2%;
+    }
+    #intro .photo img{
+        transform: translateX(30%);
+    }
+    header nav a{
+        margin: 0 10px;
+    }
+    #competences .list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: auto;
+    }
+    #competences .list .item{
+        padding: 0;
+    }
+    #competences .list .description{
+        padding: 10px;
+    }
+    #competences .list .item:hover + *{
+  transform: translateZ(0) rotateY(0);
+}
+#competences .list .item:has(+ *:hover){
+  transform: translateZ(0) rotateY(0);
+}
+    #competences .list .item:nth-child(odd) {
+    background-color: unset;
+}
+    #competences .list .item:nth-child(2),
+    #competences .list .item:nth-child(3n){
+        background-color: rgba(197, 73, 235, 1);
+    }
+    #experience .list::before {
+    width: 150%;
+    }
+    #projets .list {
+    grid-template-columns: 1fr;
+    
+    }
+}
+.tab{
+    position: fixed;
+    inset: 0 0 0 0;
+    z-index: 1;
+}
+#intro{
+    z-index: 2;
+}
+.tab.active{
+    --x: 50%;
+    --y: 50%;
+    clip-path: circle(
+        0 at var(--x) var(--y)
+    );
+    animation: montrerTab 1s ease-in-out 1 forwards;
+}
+@keyframes montrerTab{
+    to {
+        clip-path: circle(
+            200% at var(--x) var(--y)
+        )
+    }
+}
+#experience .Description{
+    background-color: transparent;
+backdrop-filter: blur(20px);
+    background-image: linear-gradient(
+    125deg,
+    rgba(255,255,255, 0.3)
+    );
+}
